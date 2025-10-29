@@ -1,5 +1,6 @@
 using DroneFleet.Domain.Common;
 using DroneFleet.Domain.Models;
+using DroneFleet.Domain.Models.Interfaces;
 
 namespace DroneFleet.App.ConsoleApp.Updates.Handlers;
 
@@ -10,7 +11,7 @@ internal sealed class CapturePhotoUpdateHandler : IDroneUpdateHandler
 {
     public string Keyword => "capture";
 
-    public bool Supports(Drone drone) => drone is SurveyDrone;
+    public bool Supports(Drone drone) => drone is IPhotoCapture;
 
     public DroneUpdateResponse Execute(CommandContext context, Drone drone, IReadOnlyList<string> arguments)
     {

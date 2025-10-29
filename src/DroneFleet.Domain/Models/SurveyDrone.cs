@@ -1,19 +1,15 @@
 ﻿using DroneFleet.Domain.Common;
+using DroneFleet.Domain.Models.Interfaces;
 
 namespace DroneFleet.Domain.Models;
 
 /// <summary>
 /// Represents a drone dedicated to surveying and photo capture tasks.
 /// </summary>
-public sealed class SurveyDrone : Drone
+public sealed class SurveyDrone() : Drone(DroneKind.Survey), INavigable, IPhotoCapture
 {
     private const double NAVIGATION_DRAIN = 2.0f;
     private const double PHOTO_DRAIN = 1.0f;
-
-    public SurveyDrone() : base(DroneKind.Survey)
-    {
-    }
-
     public (double lat, double lon)? CurrentWaypoint { get; private set; }
 
     public int PhotoCount { get; private set; } = 0;

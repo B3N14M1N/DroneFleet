@@ -1,4 +1,6 @@
-﻿namespace DroneFleet.Domain.Models.Interfaces;
+﻿using DroneFleet.Domain.Common;
+
+namespace DroneFleet.Domain.Models.Interfaces;
 
 public interface INavigable
 {
@@ -7,7 +9,8 @@ public interface INavigable
     /// </summary>
     /// <param name="lat">Latitude of the waypoint.</param>
     /// <param name="lon">Longitude of the waypoint.</param>
-    void SetWaypoint(double lat, double lon);
+    /// <returns>A result describing whether the waypoint assignment succeeded.</returns>
+    Result SetWaypoint(double lat, double lon);
 
     /// <summary>
     /// Gets the current waypoint coordinates, if set.

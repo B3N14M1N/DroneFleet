@@ -5,13 +5,10 @@ namespace DroneFleet.Domain.Models;
 /// <summary>
 /// Represents a high-speed racing drone.
 /// </summary>
-public sealed class RacingDrone : Drone
+public sealed class RacingDrone() : Drone(DroneKind.Racing)
 {
     private const double TAKEOFF_BATTERY_DRAIN = 3.0f;
 
-    public RacingDrone() : base(DroneKind.Racing)
-    {
-    }
 
     /// <inheritdoc/>
     public override Result TakeOff()

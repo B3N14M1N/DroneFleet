@@ -1,4 +1,5 @@
 ﻿using DroneFleet.Domain.Common;
+using DroneFleet.Domain.Models.Interfaces;
 
 namespace DroneFleet.Domain.Models;
 
@@ -6,7 +7,7 @@ namespace DroneFleet.Domain.Models;
 /// Represents a drone that can be tracked within the fleet.
 /// Provides common behaviours shared across concrete drone types.
 /// </summary>
-public abstract class Drone(DroneKind kind)
+public abstract class Drone(DroneKind kind) : IFlightControl, ISelfTest
 {
 
     /// <summary>
@@ -58,17 +59,23 @@ public abstract class Drone(DroneKind kind)
     /// <summary>
     /// Marks the drone as landed.
     /// </summary>
-    public virtual void Land()
+    public Result Land()
     {
         IsAirborne = false;
+        return Result.Success();
     }
 
     /// <summary>
     /// Performs a minimal self-test to indicate readiness for operations.
     /// </summary>
-    public virtual bool RunSelfTest()
+    public virtual Result RunSelfTest()
     {
-        return BatteryPercent >= 20.0f;
+        if (BatteryPercent < 20.0)
+        {
+            return Result.Failure("Battery level too low for operation.", ResultCodes.Validation);
+        }
+
+        return Result.Success();
     }
 
     /// <summary>

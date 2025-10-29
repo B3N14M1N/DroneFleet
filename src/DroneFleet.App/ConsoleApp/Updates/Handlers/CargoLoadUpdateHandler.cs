@@ -1,5 +1,6 @@
 using DroneFleet.Domain.Common;
 using DroneFleet.Domain.Models;
+using DroneFleet.Domain.Models.Interfaces;
 using System.Globalization;
 
 namespace DroneFleet.App.ConsoleApp.Updates.Handlers;
@@ -13,7 +14,7 @@ internal sealed class CargoLoadUpdateHandler : IDroneUpdateHandler
 
     public string Keyword => "load";
 
-    public bool Supports(Drone drone) => drone is DeliveryDrone;
+    public bool Supports(Drone drone) => drone is ICargoCarrier;
 
     public DroneUpdateResponse Execute(CommandContext context, Drone drone, IReadOnlyList<string> arguments)
     {

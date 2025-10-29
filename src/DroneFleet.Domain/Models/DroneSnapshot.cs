@@ -12,4 +12,5 @@ public sealed record DroneSnapshot(
     double? LoadKg,
     double? WaypointLat,
     double? WaypointLon,
-    int? PhotoCount);
+    int? PhotoCount
+);

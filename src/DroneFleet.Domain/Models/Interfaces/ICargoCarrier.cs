@@ -1,4 +1,6 @@
-﻿namespace DroneFleet.Domain.Models.Interfaces;
+﻿using DroneFleet.Domain.Common;
+
+namespace DroneFleet.Domain.Models.Interfaces;
 
 public interface ICargoCarrier
 {
@@ -13,14 +15,15 @@ public interface ICargoCarrier
     double CurrentLoadKg { get; }
 
     /// <summary>
-    /// Attempts to load the specified weight onto the carrier.
+    /// Updates the cargo load carried by the drone.
     /// </summary>
-    /// <param name="kg">The weight in kilograms to load.</param>
-    /// <returns>True if the load was successful; otherwise, false.</returns>
-    bool Load(double kg);
+    /// <param name="kilograms">The desired cargo load in kilograms.</param>
+    /// <returns>A result describing the outcome of the update.</returns>
+    Result UpdateLoad(double kilograms);
 
     /// <summary>
-    /// Unloads all cargo from the carrier.
+    /// Clears the cargo when supported by the aircraft.
     /// </summary>
-    void UnloadAll();
+    /// <returns>A result describing whether the unload succeeded.</returns>
+    Result UnloadAll();
 }

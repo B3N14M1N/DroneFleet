@@ -1,11 +1,12 @@
 ﻿using DroneFleet.Domain.Common;
+using DroneFleet.Domain.Models.Interfaces;
 
 namespace DroneFleet.Domain.Models;
 
 /// <summary>
 /// Represents a drone specialised in transporting cargo.
 /// </summary>
-public sealed class DeliveryDrone(double capacityKg = DeliveryDrone.DEFAULT_CAPACITY_KG) : Drone(DroneKind.Delivery)
+public sealed class DeliveryDrone(double capacityKg = DeliveryDrone.DEFAULT_CAPACITY_KG) : Drone(DroneKind.Delivery), ICargoCarrier, INavigable
 {
     private const double BASE_TAKEOFF_DRAIN = 5.0;
     private const double BASE_NAVIGATION_DRAIN = 2.0;
@@ -61,10 +62,16 @@ public sealed class DeliveryDrone(double capacityKg = DeliveryDrone.DEFAULT_CAPA
     }
 
     /// <inheritdoc/>
-    public override bool RunSelfTest()
+    public override Result RunSelfTest()
     {
         double takeoffDrain = Math.Round(BASE_TAKEOFF_DRAIN + CurrentLoadKg * LOAD_DRAIN_FACTOR, 2);
-        return BatteryPercent >= Math.Max(20.0, takeoffDrain);
+        var required = Math.Max(20.0, takeoffDrain);
+        if (BatteryPercent < required)
+        {
+            return Result.Failure($"Battery level must be at least {required}% to pass self-test.", ResultCodes.Validation);
+        }
+
+        return Result.Success();
     }
 
     /// <summary>

@@ -1,5 +1,6 @@
 using DroneFleet.Domain.Common;
 using DroneFleet.Domain.Models;
+using DroneFleet.Domain.Models.Interfaces;
 using System.Globalization;
 
 namespace DroneFleet.App.ConsoleApp.Updates.Handlers;
@@ -13,7 +14,7 @@ internal sealed class WaypointUpdateHandler : IDroneUpdateHandler
 
     public string Keyword => "waypoint";
 
-    public bool Supports(Drone drone) => drone is DeliveryDrone or SurveyDrone;
+    public bool Supports(Drone drone) => drone is INavigable;
 
     public DroneUpdateResponse Execute(CommandContext context, Drone drone, IReadOnlyList<string> arguments)
     {
